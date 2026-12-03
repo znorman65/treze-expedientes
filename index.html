@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="apple-touch-icon" href="treze_icon.png">
+  <link rel="icon" type="image/png" href="treze_icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TREZE Expedientes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>TREZE Expedientes Pro — Escritorio Jurídico Zerpa Ponte</title>
+
+  <!-- Emblema TREZE embebido para iPhone (Apple Touch Icon y Favicon) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0A'/%3E%3Crect x='18' y='18' width='476' height='476' rx='96' fill='none' stroke='%23D4AF37' stroke-width='10'/%3E%3Cpath d='M145 128h222v44h-87v140h-48V172h-87z' fill='%23D4AF37'/%3E%3Cpath d='M185 215h158l-98 115h102v42H175l98-115h-88z' fill='%23F3D266'/%3E%3Ctext x='256' y='442' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='56' letter-spacing='10' fill='%23D4AF37'%3ETREZE%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0A'/%3E%3Cpath d='M145 128h222v44h-87v140h-48V172h-87z' fill='%23D4AF37'/%3E%3Cpath d='M185 215h158l-98 115h102v42H175l98-115h-88z' fill='%23F3D266'/%3E%3Ctext x='256' y='442' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='56' letter-spacing='10' fill='%23D4AF37'%3ETREZE%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --carbon-950: #0a0a0a;
+      --navy-950: #070d1a;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --gold-600: #996e05;
+      --gold-500: #b8860b;
+      --gold-400: #d4af37;
+      --gold-300: #f3d266;
+      --gold-100: #fbf5e6;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #cbd5e1;
+      --red-bg: #fef2f2;
+      --red-border: #ef4444;
+      --red-text: #b91c1c;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #b45309;
+      --green-bg: #ecfdf5;
+      --green-border: #10b981;
+      --green-text: #047857;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      padding-bottom: calc(92px + var(--safe-bottom));
+      touch-action: manipulation;
+    }
+
+    /* REGLA iOS WEBKIT: >= 16px EN TODOS LOS CAMPOS PARA BLOQUEAR AUTO-ZOOM */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+      font-size: 16px !important;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    /* HEADER INSTITUCIONAL TREZE */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--carbon-950) 0%, var(--navy-900) 100%);
+      color: #ffffff;
+      padding-top: calc(12px + var(--safe-top));
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-400);
+      box-shadow: 0 4px 18px rgba(10, 10, 10, 0.35);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .treze-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--carbon-950);
+      border: 1.5px solid var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      color: var(--gold-300);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .brand-loc {
+      font-size: 10.5px;
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .btn-quick-new {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 100%);
+      border: none;
+      color: var(--carbon-950);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-quick-new:active {
+      transform: scale(0.95);
+    }
+
+    /* BARRA TASA BCV */
+    .bcv-bar {
+      margin-top: 10px;
+      background: rgba(10, 10, 10, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 13px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bcv-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-300);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bcv-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bcv-prefix {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .input-bcv {
+      width: 110px;
+      height: 38px;
+      background: #131e36;
+      border: 1.5px solid var(--gold-400);
+      color: #ffffff;
+      font-weight: 800;
+      text-align: right;
+      padding: 0 10px;
+    }
+
+    /* CONTENEDOR RESPONSIVE (MÓVIL + DESKTOP) */
+    .main-container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TARJETAS */
+    .card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-dark {
+      background: linear-gradient(145deg, var(--carbon-950) 0%, var(--navy-900) 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(10, 10, 10, 0.18);
+    }
+
+    .section-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--gold-600);
+      margin-bottom: 6px;
+    }
+
+    /* KPIs EJECUTIVOS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card.kpi-gold {
+      background: linear-gradient(145deg, var(--carbon-950) 0%, var(--navy-900) 100%);
+      border-color: var(--gold-400);
+      color: #ffffff;
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .kpi-card.kpi-gold .kpi-title {
+      color: var(--gold-300);
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin-top: 4px;
+      line-height: 1.1;
+    }
+
+    .kpi-card.kpi-gold .kpi-num {
+      color: #ffffff;
+      font-size: 19px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .kpi-card.kpi-gold .kpi-sub {
+      color: #cbd5e1;
+    }
+
+    /* BUSCADOR CON DESPLEGABLE TÁCTIL */
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      z-index: 40;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-500);
+      pointer-events: none;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 50px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 0 14px;
+      font-weight: 600;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .search-input {
+      padding-left: 42px;
+      padding-right: 78px;
+      border: 2px solid var(--navy-900);
+      font-weight: 700;
+    }
+
+    .search-actions-right {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-search-icon {
+      width: 36px;
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-dropdown-toggle {
+      background: var(--navy-900);
+      color: var(--gold-300);
+    }
+
+    .autocomplete-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 290px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      border: 2px solid var(--gold-500);
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(10, 10, 10, 0.28);
+      z-index: 80;
+    }
+
+    .dropdown-header-bar {
+      position: sticky;
+      top: 0;
+      background: var(--carbon-950);
+      color: var(--gold-300);
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dropdown-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dropdown-option {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .dropdown-option:active {
+      background: var(--gold-100);
+    }
+
+    /* FILTROS RÁPIDOS */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-native {
+      width: 100%;
+      height: 48px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 0 36px 0 12px;
+    }
+
+    .select-native:focus {
+      border-color: var(--gold-500);
+      background: #ffffff;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--navy-900);
+    }
+
+    /* TARJETA DE EXPEDIENTE */
+    .exp-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .exp-card.alert-red {
+      border-left: 5px solid var(--red-border);
+    }
+
+    .exp-card.alert-amber {
+      border-left: 5px solid var(--amber-border);
+    }
+
+    .exp-card.alert-green {
+      border-left: 5px solid var(--green-border);
+    }
+
+    .exp-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-code {
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--carbon-950);
+      color: var(--gold-300);
+      border: 1px solid var(--gold-400);
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-litigio {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .status-tramite {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
+    }
+
+    .status-cerrado {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #4ade80;
+    }
+
+    .exp-client {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .exp-subinfo {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .exp-grid-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+    }
+
+    .exp-detail-line strong {
+      color: var(--navy-900);
+    }
+
+    /* SEMÁFORO DE LAPSO PROCESAL */
+    .lapso-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .lapso-red {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .lapso-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .lapso-green {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    /* RESUMEN FINANCIERO DE EXPEDIENTE */
+    .finance-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--navy-900);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .fin-col span {
+      display: block;
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .fin-col strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .fin-saldo strong {
+      color: var(--gold-300);
+    }
+
+    /* BOTONES DE ACCIÓN EN TARJETA */
+    .exp-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-card {
+      min-height: 46px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: none;
+    }
+
+    .btn-card:active {
+      transform: scale(0.97);
+    }
+
+    .btn-edit {
+      background: #f1f5f9;
+      border: 1.5px solid var(--navy-900);
+      color: var(--navy-900);
+    }
+
+    .btn-wa {
+      background: #065f46;
+      color: #ffffff;
+    }
+
+    .btn-del-exp {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+    }
+
+    /* FORMULARIO DE EXPEDIENTE (REEMPLAZO USERFORM VBA) */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .code-preview-box {
+      background: var(--carbon-950);
+      border: 1.5px solid var(--gold-400);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-preview-box input {
+      background: transparent;
+      border: none;
+      color: var(--gold-300);
+      font-weight: 900;
+      width: 100%;
+    }
+
+    .btn-regen {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold-400);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    textarea.input-field {
+      height: auto;
+      min-height: 92px;
+      padding: 12px 14px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .btn-gold {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 100%);
+      color: var(--carbon-950);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.35);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-navy {
+      width: 100%;
+      min-height: 50px;
+      border: 1.5px solid var(--navy-900);
+      border-radius: 14px;
+      background: var(--navy-900);
+      color: var(--gold-300);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* BARRA DE NAVEGACIÓN INFERIOR iOS (4 PESTAÑAS) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(10, 10, 10, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid rgba(212, 175, 55, 0.45);
+      padding-top: 8px;
+      padding-bottom: calc(8px + var(--safe-bottom));
+      padding-left: 8px;
+      padding-right: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      position: relative;
+      min-height: 50px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-300);
+    }
+
+    .nav-tab span {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge-alert {
+      position: absolute;
+      top: 4px;
+      right: 18%;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ios-toast {
+      position: fixed;
+      top: calc(88px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--carbon-950);
+      color: var(--gold-300);
+      border: 1.5px solid var(--gold-400);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* MODAL CONFIRMACIÓN NATIVO (SIN window.confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 10, 10, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 2px solid var(--gold-400);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER INSTITUCIONAL TREZE & ESCRITORIO JURÍDICO ZERPA PONTE -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-box">
+        <div class="treze-badge" aria-label="Emblema TREZE">
+          <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+            <path d="M22 16H78V28H56V62H44V28H22V16Z" fill="#D4AF37"/>
+            <path d="M34 38H72L50 64H74V75H32L54 49H34V38Z" fill="#F3D266"/>
+            <text x="50" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="2.5" fill="#D4AF37">TREZE</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TREZE — ESCRITORIO JURÍDICO ZERPA PONTE</div>
+          <div class="brand-sub">Abg. Dr. Norman José Zerpa Ponte • INPRE 305.057</div>
+          <div class="brand-loc">Pampatar, Nueva Esparta • Gestión Forense</div>
+        </div>
+      </div>
+
+      <button type="button" id="btnHeaderNuevo" class="btn-quick-new">
+        <span>+ Nuevo</span>
+      </button>
+    </div>
+
+    <!-- TASA BCV -->
+    <div class="bcv-bar">
+      <div class="bcv-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v12M9 9.5c0-1.1 1.3-2 3-2s3 .9 3 2-1.3 2-3 2-3 .9-3 2 1.3 2 3 2 3-.9 3-2"/>
+        </svg>
+        <span>Tasa BCV (1 USD):</span>
+      </div>
+      <div class="bcv-input-wrap">
+        <span class="bcv-prefix">Bs.</span>
+        <input type="number" id="inputTasaBCV" class="input-bcv" step="0.01" min="0.01" inputmode="decimal" value="54.80" aria-label="Tasa BCV" />
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="ios-toast hidden" role="status"></div>
+
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="font-size: 17px; font-weight: 900; color: var(--navy-900);">Confirmar Acción</h3>
+      <p id="modalBody" style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px; line-height: 1.4;"></p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+        <button type="button" id="btnModalCancel" class="btn-card btn-edit">Cancelar</button>
+        <button type="button" id="btnModalOk" class="btn-card btn-del-exp" style="background: #be123c; color: #ffffff;">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 1: EXPEDIENTES Y DASHBOARD EJECUTIVO              -->
+  <!-- ========================================================= -->
+  <main id="tabExpedientes" class="main-container">
+
+    <!-- KPIs EN TIEMPO REAL -->
+    <section class="kpi-grid" aria-label="Indicadores del Despacho">
+      <div class="kpi-card">
+        <span class="kpi-title">Total Causas</span>
+        <div id="kpiTotal" class="kpi-num">3</div>
+        <span class="kpi-sub">Archivo Digital</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">En Litigio</span>
+        <div id="kpiLitigio" class="kpi-num">2</div>
+        <span id="kpiAlertas" class="kpi-sub" style="color: var(--red-text);">1 lapso próximo</span>
+      </div>
+      <div class="kpi-card kpi-gold">
+        <span class="kpi-title">Contratado</span>
+        <div id="kpiPactado" class="kpi-num">$ 0,00</div>
+        <span class="kpi-sub">Honorarios USD</span>
+      </div>
+      <div class="kpi-card kpi-gold">
+        <span class="kpi-title">Por Cobrar</span>
+        <div id="kpiSaldo" class="kpi-num">$ 0,00</div>
+        <span id="kpiSaldoVES" class="kpi-sub">Bs. 0,00</span>
+      </div>
+    </section>
+
+    <!-- BUSCADOR CON DESPLEGABLE TÁCTIL + FILTROS -->
+    <section class="card">
+      <label for="inputBuscador" class="section-label">Buscar Expediente, Cliente, Cédula o Causa</label>
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="inputBuscador"
+            class="input-field search-input"
+            placeholder="Toque aquí o escriba (Ej: Álvarez, CICPC, Ananda)..."
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <div class="search-actions-right">
+            <button type="button" id="btnClearSearch" class="btn-search-icon hidden" aria-label="Limpiar búsqueda">✕</button>
+            <button type="button" id="btnToggleDropdown" class="btn-search-icon btn-dropdown-toggle" aria-label="Desplegar expedientes">▼</button>
+          </div>
+        </div>
+        <div id="searchDropdown" class="autocomplete-dropdown hidden" role="listbox"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="select-wrap">
+          <select id="filtroArea" class="select-native" aria-label="Filtrar por Área">
+            <option value="TODAS">Todas las Áreas</option>
+            <option value="PEN">PEN • Penal</option>
+            <option value="INM">INM • Inmobiliario</option>
+            <option value="CIV">CIV • Civil</option>
+            <option value="MER">MER • Mercantil</option>
+            <option value="LAB">LAB • Laboral</option>
+            <option value="CON">CON • Constitucional</option>
+            <option value="FAM">FAM • Familia</option>
+            <option value="ADM">ADM • Administrativo</option>
+            <option value="MAR">MAR • Marítimo</option>
+          </select>
+          <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+
+        <div class="select-wrap">
+          <select id="filtroEstado" class="select-native" aria-label="Filtrar por Estado">
+            <option value="TODOS">Todos los Estados</option>
+            <option value="En Curso / Litigio">En Curso / Litigio</option>
+            <option value="En Trámite">En Trámite</option>
+            <option value="En Espera de Sentencia">En Espera de Sentencia</option>
+            <option value="Cerrado / Ejecutado">Cerrado / Ejecutado</option>
+          </select>
+          <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTADO DE EXPEDIENTES -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px;">
+      <span id="contadorListado" class="section-label" style="margin: 0;">Expedientes Activos</span>
+    </div>
+    <section id="listaExpedientes" style="display: flex; flex-direction: column; gap: 12px;"></section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 2: FORMULARIO NUEVO / EDITAR EXPEDIENTE           -->
+  <!-- ========================================================= -->
+  <section id="tabFormulario" class="main-container hidden">
+    <div class="card-dark">
+      <h2 id="formTituloHeader" style="font-size: 18px; font-weight: 900; color: var(--gold-300);">Apertura de Nuevo Expediente</h2>
+      <p style="font-size: 12.5px; color: #cbd5e1; margin-top: 4px;">
+        Nomenclatura estandarizada EJZP con cálculo automático de honorarios y control de lapsos.
+      </p>
+    </div>
+
+    <form id="formExpediente" class="card form-stack">
+      <input type="hidden" id="editUid" value="" />
+
+      <div>
+        <label class="section-label">Código Interno Estandarizado EJZP</label>
+        <div class="code-preview-box">
+          <input type="text" id="formCodigo" required />
+          <button type="button" id="btnRegenerarCodigo" class="btn-regen">Auto-Generar</button>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="formAnio" class="section-label">Año</label>
+          <input type="number" id="formAnio" class="input-field" value="2026" min="2020" max="2040" inputmode="numeric" required />
+        </div>
+        <div>
+          <label for="formArea" class="section-label">Área Jurídica</label>
+          <div class="select-wrap">
+            <select id="formArea" class="select-native">
+              <option value="PEN">PEN • Penal</option>
+              <option value="INM">INM • Inmobiliario</option>
+              <option value="CIV">CIV • Civil</option>
+              <option value="MER">MER • Mercantil</option>
+              <option value="LAB">LAB • Laboral</option>
+              <option value="CON">CON • Constitucional</option>
+              <option value="FAM">FAM • Familia</option>
+              <option value="ADM">ADM • Administrativo</option>
+              <option value="MAR">MAR • Marítimo</option>
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="formCliente" class="section-label">Cliente / Representado *</label>
+        <input type="text" id="formCliente" class="input-field" placeholder="Nombre completo o Razón Social" required />
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="formCedula" class="section-label">Cédula / RIF</label>
+          <input type="text" id="formCedula" class="input-field" placeholder="Ej: V-19.585.706" />
+        </div>
+        <div>
+          <label for="formTelefono" class="section-label">WhatsApp Cliente</label>
+          <input type="tel" id="formTelefono" class="input-field" placeholder="Ej: 584141234567" inputmode="tel" />
+        </div>
+      </div>
+
+      <div>
+        <label for="formAsunto" class="section-label">Asunto / Objeto de la Causa *</label>
+        <input type="text" id="formAsunto" class="input-field" placeholder="Ej: Asistencia a citación CICPC / Demanda de Desalojo" required />
+      </div>
+
+      <div>
+        <label for="formContraparte" class="section-label">Contraparte / Tercero / Señalado</label>
+        <input type="text" id="formContraparte" class="input-field" placeholder="Ej: Ministerio Público / Nombre de contraparte" />
+      </div>
+
+      <div>
+        <label for="formOrgano" class="section-label">Órgano / Tribunal / Despacho</label>
+        <input type="text" id="formOrgano" class="input-field" placeholder="Ej: CICPC Delegación Municipal Porlamar / Tribunal Control" />
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="formReferencia" class="section-label">Ref. Externa / Causa</label>
+          <input type="text" id="formReferencia" class="input-field" placeholder="Ej: K-26-0395-00426" />
+        </div>
+        <div>
+          <label for="formEstado" class="section-label">Estado Procesal</label>
+          <div class="select-wrap">
+            <select id="formEstado" class="select-native">
+              <option value="En Curso / Litigio">En Curso / Litigio</option>
+              <option value="En Trámite">En Trámite</option>
+              <option value="En Espera de Sentencia">En Espera de Sentencia</option>
+              <option value="Cerrado / Ejecutado">Cerrado / Ejecutado</option>
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label for="formFechaLapso" class="section-label">Fecha Próxima Actuación</label>
+          <input type="date" id="formFechaLapso" class="input-field" />
+        </div>
+        <div>
+          <label for="formHoraLapso" class="section-label">Hora / Detalle Acto</label>
+          <input type="text" id="formHoraLapso" class="input-field" placeholder="Ej: 09:00 a.m. Citación" />
+        </div>
+      </div>
+
+      <div style="background: #f8fafc; border: 1.5px solid var(--gold-400); border-radius: 14px; padding: 12px;">
+        <span class="section-label" style="color: var(--navy-900);">Control de Honorarios del Expediente (USD)</span>
+        <div class="form-row-2" style="margin-top: 6px;">
+          <div>
+            <label for="formPactado" class="section-label">Honorarios Pactados ($)</label>
+            <input type="number" id="formPactado" class="input-field" step="0.01" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div>
+            <label for="formAbonado" class="section-label">Monto Abonado ($)</label>
+            <input type="number" id="formAbonado" class="input-field" step="0.01" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+        <div style="margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--navy-900); display: flex; justify-content: space-between;">
+          <span>Saldo Pendiente:</span>
+          <span id="formSaldoPreview" style="color: var(--gold-600);">$ 0,00 (Bs. 0,00)</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="formObservaciones" class="section-label">Bitácora Jurídica y Estrategia Procesal</label>
+        <textarea id="formObservaciones" class="input-field" placeholder="Anote actuaciones realizadas, fundamentos legales, pruebas pendientes..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-gold">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        <span id="btnSubmitLabel">Guardar Expediente en Archivo TREZE</span>
+      </button>
+
+      <button type="button" id="btnCancelarForm" class="btn-navy">Cancelar y Volver</button>
+    </form>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 3: SEMÁFORO DE LAPSOS PROCESALES Y AGENDA         -->
+  <!-- ========================================================= -->
+  <section id="tabLapsos" class="main-container hidden">
+    <div class="card-dark">
+      <h2 style="font-size: 18px; font-weight: 900; color: var(--gold-300);">Agenda y Semáforo de Lapsos Procesales</h2>
+      <p style="font-size: 12.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.4;">
+        Ordenado cronológicamente por vencimiento: Rojo (Hoy o vencido), Ámbar (Próximos 5 días), Verde (En plazo).
+      </p>
+    </div>
+
+    <div id="listaLapsos" style="display: flex; flex-direction: column; gap: 12px;"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑA 4: RESPALDO EXCEL (CSV) Y JSON                    -->
+  <!-- ========================================================= -->
+  <section id="tabRespaldo" class="main-container hidden">
+    <div class="card-dark">
+      <h2 style="font-size: 18px; font-weight: 900; color: var(--gold-300);">Sincronización Excel (CSV) y Respaldo</h2>
+      <p style="font-size: 12.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.4;">
+        Exporte sus expedientes en formato compatible con Microsoft Excel (.csv) o descargue una copia completa (.json).
+      </p>
+    </div>
+
+    <div class="card form-stack">
+      <span class="section-label">1. Exportar Base de Datos</span>
+      <button type="button" id="btnExportCSV" class="btn-gold">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Descargar Planilla para Excel (.CSV)</span>
+      </button>
+
+      <button type="button" id="btnExportJSON" class="btn-navy">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span>Descargar Respaldo Total (.JSON)</span>
+      </button>
+
+      <button type="button" id="btnReporteWA" class="btn-card btn-wa" style="min-height: 50px; border-radius: 14px; font-size: 14px;">
+        <span>Enviar Resumen Ejecutivo del Despacho por WhatsApp</span>
+      </button>
+    </div>
+
+    <div class="card form-stack">
+      <span class="section-label">2. Importar Respaldo (.JSON)</span>
+      <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+        Seleccione un archivo de respaldo <strong>.json</strong> previamente exportado para restaurar o fusionar expedientes.
+      </p>
+      <input type="file" id="inputImportJSON" accept=".json,application/json" style="font-size: 14px !important; padding: 10px; border: 1.5px dashed var(--gold-500); border-radius: 12px; background: #f8fafc;" />
+      <button type="button" id="btnRestaurarBaseInicial" class="btn-card btn-edit" style="margin-top: 6px;">
+        <span>Restaurar Expedientes Iniciales de Fábrica</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA iOS (4 PESTAÑAS) -->
+  <nav class="bottom-nav" aria-label="Menú principal">
+    <button type="button" class="nav-tab active" data-tab="Expedientes">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Expedientes</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="Formulario">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="16"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      <span>Nuevo / Editar</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="Lapsos">
+      <span id="badgeLapsos" class="badge-alert hidden">0</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>Lapsos</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="Respaldo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <span>Excel / Backup</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'TREZE_EXPEDIENTES_PRO_V2';
+
+    const AREAS_MAP = {
+      PEN: 'Penal y Procesal Penal',
+      INM: 'Inmobiliario y Urbanístico',
+      CIV: 'Civil General',
+      MER: 'Mercantil y Corporativo',
+      LAB: 'Laboral',
+      CON: 'Constitucional',
+      FAM: 'Familia y Protección',
+      ADM: 'Administrativo y Tributario',
+      MAR: 'Marítimo y Aduanero'
+    };
+
+    // Base de datos inicial con los expedientes activos reales del Escritorio Jurídico Zerpa Ponte
+    const EXPEDIENTES_INICIALES = [
+      {
+        uid: 'exp_pen_2026_001',
+        codigo: 'EJZP-2026-PEN-001',
+        anio: 2026,
+        area: 'PEN',
+        cliente: 'José Ramón Álvarez Rodríguez',
+        cedula: 'V-19.585.706',
+        telefono: '',
+        asunto: 'Asistencia a Boleta de Citación CICPC (Presunta Ley Orgánica de Drogas)',
+        contraparte: 'Ministerio Público / CICPC Delegación Municipal Porlamar',
+        organo: 'CICPC Delegación Municipal Porlamar (Coord. Investigaciones Contra Drogas)',
+        referencia: 'Actas Procesales N.° K-26-0395-00426',
+        estado: 'En Curso / Litigio',
+        fechaLapso: '2026-12-04',
+        horaLapso: '09:00 a.m. Citación Sede Sabanamar',
+        pactadoUSD: 600,
+        abonadoUSD: 250,
+        observaciones: 'Citado bajo Art. 169 COPP sin precisar cualidad (testigo vs. investigado). Preparado Escrito de Comparecencia y Nombramiento de Defensor Privado (Arts. 49.1 CRBV, 127.3, 133, 134 y 286 COPP). Protocolo de silencio Art. 49.5 CRBV y Habeas Corpus preventivo listos.'
+      },
+      {
+        uid: 'exp_inm_2026_002',
+        codigo: 'EJZP-2026-INM-002',
+        anio: 2026,
+        area: 'INM',
+        cliente: 'Caso Conjunto Residencial Ananda (26 residentes representados)',
+        cedula: 'Colectivo / 26 Propietarios',
+        telefono: '',
+        asunto: 'Defensa Integral Copropietarios y Tutela de Derechos Patrimoniales y Constitucionales',
+        contraparte: 'Junta / Terceros Involucrados',
+        organo: 'Tribunales Penales y Constitucionales Estado Nueva Esparta',
+        referencia: 'Expediente Colectivo Ananda',
+        estado: 'En Curso / Litigio',
+        fechaLapso: '',
+        horaLapso: 'Seguimiento procesal continuo',
+        pactadoUSD: 2600,
+        abonadoUSD: 1300,
+        observaciones: 'Representación conjunta de 26 residentes del Conjunto Residencial Ananda ante Tribunales Penales y Constitucionales del Estado Bolivariano de Nueva Esparta.'
+      },
+      {
+        uid: 'exp_inm_2026_001',
+        codigo: 'EJZP-2026-INM-001',
+        anio: 2026,
+        area: 'INM',
+        cliente: 'Caso Inmobiliario Base',
+        cedula: 'N/A',
+        telefono: '',
+        asunto: 'Asunto Inmobiliario Base — Saneamiento y Gestión Registral',
+        contraparte: 'Tercero / Registro Inmobiliario',
+        organo: 'Registro Público / Notaría Nueva Esparta',
+        referencia: 'Archivo Base 2026',
+        estado: 'En Trámite',
+        fechaLapso: '',
+        horaLapso: '',
+        pactadoUSD: 450,
+        abonadoUSD: 200,
+        observaciones: 'Expediente inmobiliario base aperturado en el sistema de control EJZP 2026.'
+      }
+    ];
+
+    let state = {
+      tasaBCV: 54.80,
+      expedientes: [],
+      busqueda: '',
+      filtroArea: 'TODAS',
+      filtroEstado: 'TODOS'
+    };
+
+    function guardarStorage() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          tasaBCV: state.tasaBCV,
+          expedientes: state.expedientes
+        }));
+      } catch (e) {}
+    }
+
+    function cargarStorage() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.tasaBCV && parsed.tasaBCV > 0) state.tasaBCV = parsed.tasaBCV;
+          if (Array.isArray(parsed.expedientes) && parsed.expedientes.length > 0) {
+            state.expedientes = parsed.expedientes;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.expedientes = JSON.parse(JSON.stringify(EXPEDIENTES_INICIALES));
+      guardarStorage();
+    }
+
+    function normalizar(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function fmtUSD(val) {
+      return '$ ' + Number(val || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtVES(usd) {
+      const bs = Number(usd || 0) * (Number(state.tasaBCV) || 1);
+      return 'Bs. ' + bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Cálculo de días restantes respecto a la fecha local de hoy
+    function calcularEstadoLapso(fechaISO, horaDetalle) {
+      if (!fechaISO) {
+        return { nivel: 'none', dias: 9999, texto: 'Sin fecha límite fijada' };
+      }
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      const partes = fechaISO.split('-');
+      if (partes.length !== 3) return { nivel: 'none', dias: 9999, texto: fechaISO };
+
+      const objetivo = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+      objetivo.setHours(0, 0, 0, 0);
+
+      const diffMs = objetivo.getTime() - hoy.getTime();
+      const dias = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      const fechaFmt = `${partes[2]}/${partes[1]}/${partes[0]}`;
+      const sufijo = horaDetalle ? ` • ${horaDetalle}` : '';
+
+      if (dias < 0) {
+        return { nivel: 'red', dias, texto: `VENCIDO hace ${Math.abs(dias)} día(s) (${fechaFmt})${sufijo}` };
+      }
+      if (dias === 0) {
+        return { nivel: 'red', dias: 0, texto: `¡HOY! (${fechaFmt})${sufijo}` };
+      }
+      if (dias <= 5) {
+        return { nivel: 'amber', dias, texto: `En ${dias} día(s) — ${fechaFmt}${sufijo}` };
+      }
+      return { nivel: 'green', dias, texto: `En ${dias} días — ${fechaFmt}${sufijo}` };
+    }
+
+    // Generador automático de código EJZP-[AÑO]-[ÁREA]-[001]
+    function generarSiguienteCodigo(anio, area) {
+      const y = Number(anio) || 2026;
+      const ar = (area || 'PEN').toUpperCase();
+      const prefijo = `EJZP-${y}-${ar}-`;
+      let maxNum = 0;
+
+      state.expedientes.forEach(exp => {
+        if (exp.codigo && exp.codigo.startsWith(prefijo)) {
+          const numPart = parseInt(exp.codigo.replace(prefijo, ''), 10);
+          if (!isNaN(numPart) && numPart > maxNum) {
+            maxNum = numPart;
+          }
+        }
+      });
+
+      const siguiente = String(maxNum + 1).padStart(3, '0');
+      return `${prefijo}${siguiente}`;
+    }
+
+    function obtenerExpedientesFiltrados() {
+      const qNorm = normalizar(state.busqueda);
+      const tokens = qNorm ? qNorm.split(' ') : [];
+
+      return state.expedientes.filter(exp => {
+        if (state.filtroArea !== 'TODAS' && exp.area !== state.filtroArea) return false;
+        if (state.filtroEstado !== 'TODOS' && exp.estado !== state.filtroEstado) return false;
+        if (tokens.length === 0) return true;
+
+        const corpus = normalizar(
+          `${exp.codigo} ${exp.cliente} ${exp.cedula} ${exp.asunto} ${exp.organo} ${exp.referencia} ${exp.contraparte} ${exp.observaciones} ${AREAS_MAP[exp.area] || ''}`
+        );
+        return tokens.every(t => corpus.includes(t));
+      });
+    }
+
+    function actualizarKPIs() {
+      const total = state.expedientes.length;
+      const enLitigio = state.expedientes.filter(e => e.estado === 'En Curso / Litigio').length;
+      let alertasProximas = 0;
+      let totalPactado = 0;
+      let totalSaldo = 0;
+
+      state.expedientes.forEach(exp => {
+        const lapso = calcularEstadoLapso(exp.fechaLapso, exp.horaLapso);
+        if (lapso.nivel === 'red' || lapso.nivel === 'amber') alertasProximas++;
+        const pact = Number(exp.pactadoUSD) || 0;
+        const abon = Number(exp.abonadoUSD) || 0;
+        totalPactado += pact;
+        totalSaldo += Math.max(0, pact - abon);
+      });
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiLitigio').textContent = enLitigio;
+      document.getElementById('kpiAlertas').textContent = alertasProximas === 1
+        ? '1 lapso urgente'
+        : `${alertasProximas} lapsos urgentes`;
+      document.getElementById('kpiPactado').textContent = fmtUSD(totalPactado);
+      document.getElementById('kpiSaldo').textContent = fmtUSD(totalSaldo);
+      document.getElementById('kpiSaldoVES').textContent = fmtVES(totalSaldo);
+
+      const badge = document.getElementById('badgeLapsos');
+      if (alertasProximas > 0) {
+        badge.textContent = alertasProximas;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderDropdownBusqueda() {
+      const dd = document.getElementById('searchDropdown');
+      const filtrados = obtenerExpedientesFiltrados();
+
+      if (filtrados.length === 0) {
+        dd.innerHTML = `
+          <div class="dropdown-header-bar">
+            <span>0 expedientes hallados</span>
+            <button type="button" class="dropdown-close-btn" onclick="cerrarDropdown()">Cerrar ✕</button>
+          </div>
+          <div style="padding: 14px; text-align: center; font-size: 13px; color: #475569;">
+            No hay coincidencias con "${state.busqueda}".
+          </div>
+        `;
+      } else {
+        dd.innerHTML = `
+          <div class="dropdown-header-bar">
+            <span>${filtrados.length} expediente(s) — Toque para ver o editar</span>
+            <button type="button" class="dropdown-close-btn" onclick="cerrarDropdown()">Cerrar ✕</button>
+          </div>
+          ${filtrados.map(exp => `
+            <button type="button" class="dropdown-option" onclick="seleccionarExpedienteDesdeDropdown('${exp.uid}')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 12px; color: var(--gold-600);">${exp.codigo}</strong>
+                <span style="font-size: 11px; font-weight: 700; color: #475569;">${exp.estado}</span>
+              </div>
+              <div style="font-size: 14px; font-weight: 800; color: #0f172a;">${exp.cliente}</div>
+              <div style="font-size: 12px; color: #64748b;">${exp.asunto}</div>
+            </button>
+          `).join('')}
+        `;
+      }
+      dd.classList.remove('hidden');
+    }
+
+    function cerrarDropdown() {
+      document.getElementById('searchDropdown').classList.add('hidden');
+    }
+
+    function seleccionarExpedienteDesdeDropdown(uid) {
+      cerrarDropdown();
+      editarExpediente(uid);
+    }
+
+    function renderListaExpedientes() {
+      const lista = obtenerExpedientesFiltrados();
+      const cont = document.getElementById('listaExpedientes');
+      document.getElementById('contadorListado').textContent = `Mostrando ${lista.length} de ${state.expedientes.length} expedientes`;
+
+      if (lista.length === 0) {
+        cont.innerHTML = `
+          <div class="card" style="text-align: center; padding: 24px 16px;">
+            <strong style="font-size: 15px; display: block;">No se encontraron expedientes</strong>
+            <span style="font-size: 13px; color: #64748b; display: block; margin-top: 4px;">
+              Pruebe limpiar los filtros o toque "+ Nuevo" arriba a la derecha.
+            </span>
+          </div>
+        `;
+        return;
+      }
+
+      cont.innerHTML = lista.map(exp => {
+        const lapso = calcularEstadoLapso(exp.fechaLapso, exp.horaLapso);
+        const pactado = Number(exp.pactadoUSD) || 0;
+        const abonado = Number(exp.abonadoUSD) || 0;
+        const saldo = Math.max(0, pactado - abonado);
+
+        let statusClass = 'status-tramite';
+        if (exp.estado === 'En Curso / Litigio') statusClass = 'status-litigio';
+        if (exp.estado === 'Cerrado / Ejecutado') statusClass = 'status-cerrado';
+
+        let cardAlertClass = '';
+        let lapsoHtml = '';
+        if (lapso.nivel !== 'none') {
+          cardAlertClass = `alert-${lapso.nivel}`;
+          lapsoHtml = `
+            <div class="lapso-pill lapso-${lapso.nivel}">
+              <span>⏰ ${lapso.texto}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="exp-card ${cardAlertClass}">
+            <div class="exp-top-row">
+              <span class="exp-code">${exp.codigo}</span>
+              <span class="status-badge ${statusClass}">${exp.estado}</span>
+            </div>
+
+            <div>
+              <h3 class="exp-client">${exp.cliente}</h3>
+              <p class="exp-subinfo">${exp.cedula ? `ID: ${exp.cedula} • ` : ''}${AREAS_MAP[exp.area] || exp.area}</p>
+            </div>
+
+            <div class="exp-grid-details">
+              <div class="exp-detail-line"><strong>Asunto:</strong> ${exp.asunto}</div>
+              ${exp.organo ? `<div class="exp-detail-line"><strong>Órgano:</strong> ${exp.organo}</div>` : ''}
+              ${exp.referencia ? `<div class="exp-detail-line"><strong>Ref. Externa:</strong> ${exp.referencia}</div>` : ''}
+              ${exp.observaciones ? `<div class="exp-detail-line" style="color: #334155; margin-top: 3px;"><strong>Bitácora:</strong> ${exp.observaciones}</div>` : ''}
+            </div>
+
+            ${lapsoHtml}
+
+            <div class="finance-strip">
+              <div class="fin-col">
+                <span>Pactado</span>
+                <strong>${fmtUSD(pactado)}</strong>
+              </div>
+              <div class="fin-col">
+                <span>Abonado</span>
+                <strong style="color: #6ee7b7;">${fmtUSD(abonado)}</strong>
+              </div>
+              <div class="fin-col fin-saldo">
+                <span>Saldo</span>
+                <strong>${fmtUSD(saldo)}</strong>
+              </div>
+            </div>
+
+            <div class="exp-actions">
+              <button type="button" class="btn-card btn-edit" onclick="editarExpediente('${exp.uid}')">✏️ Editar</button>
+              <button type="button" class="btn-card btn-wa" onclick="enviarFichaWhatsApp('${exp.uid}')">📲 WhatsApp</button>
+              <button type="button" class="btn-card btn-del-exp" onclick="confirmarEliminarExpediente('${exp.uid}')">🗑️ Borrar</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAgendaLapsos() {
+      const conFecha = state.expedientes
+        .filter(e => e.fechaLapso)
+        .map(e => ({ exp: e, lapso: calcularEstadoLapso(e.fechaLapso, e.horaLapso) }))
+        .sort((a, b) => a.lapso.dias - b.lapso.dias);
+
+      const cont = document.getElementById('listaLapsos');
+      if (conFecha.length === 0) {
+        cont.innerHTML = `
+          <div class="card" style="text-align: center; padding: 24px 16px;">
+            <strong style="font-size: 15px; display: block;">No hay fechas de actuación programadas</strong>
+            <span style="font-size: 13px; color: #64748b; display: block; margin-top: 4px;">
+              Edite un expediente y asigne una "Fecha Próxima Actuación" para activar el semáforo de alertas.
+            </span>
+          </div>
+        `;
+        return;
+      }
+
+      cont.innerHTML = conFecha.map(({ exp, lapso }) => `
+        <article class="exp-card alert-${lapso.nivel}">
+          <div class="exp-top-row">
+            <span class="exp-code">${exp.codigo}</span>
+            <span class="status-badge status-litigio">${exp.area}</span>
+          </div>
+          <h3 class="exp-client">${exp.cliente}</h3>
+          <p class="exp-subinfo">${exp.asunto}</p>
+          <div class="lapso-pill lapso-${lapso.nivel}">
+            <span>⏰ ${lapso.texto}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button type="button" class="btn-card btn-edit" onclick="editarExpediente('${exp.uid}')">Actualizar Acto</button>
+            <button type="button" class="btn-card btn-wa" onclick="enviarFichaWhatsApp('${exp.uid}')">Alerta WhatsApp</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function actualizarSaldoFormPreview() {
+      const pact = parseFloat(document.getElementById('formPactado').value) || 0;
+      const abon = parseFloat(document.getElementById('formAbonado').value) || 0;
+      const saldo = Math.max(0, pact - abon);
+      document.getElementById('formSaldoPreview').textContent = `${fmtUSD(saldo)} (${fmtVES(saldo)})`;
+    }
+
+    function abrirFormularioNuevo() {
+      document.getElementById('editUid').value = '';
+      document.getElementById('formTituloHeader').textContent = 'Apertura de Nuevo Expediente';
+      document.getElementById('btnSubmitLabel').textContent = 'Guardar Expediente en Archivo TREZE';
+      document.getElementById('formAnio').value = 2026;
+      document.getElementById('formArea').value = 'PEN';
+      document.getElementById('formCodigo').value = generarSiguienteCodigo(2026, 'PEN');
+      document.getElementById('formCliente').value = '';
+      document.getElementById('formCedula').value = '';
+      document.getElementById('formTelefono').value = '';
+      document.getElementById('formAsunto').value = '';
+      document.getElementById('formContraparte').value = '';
+      document.getElementById('formOrgano').value = '';
+      document.getElementById('formReferencia').value = '';
+      document.getElementById('formEstado').value = 'En Curso / Litigio';
+      document.getElementById('formFechaLapso').value = '';
+      document.getElementById('formHoraLapso').value = '';
+      document.getElementById('formPactado').value = '0';
+      document.getElementById('formAbonado').value = '0';
+      document.getElementById('formObservaciones').value = '';
+      actualizarSaldoFormPreview();
+      cambiarPestana('Formulario');
+    }
+
+    function editarExpediente(uid) {
+      const exp = state.expedientes.find(e => e.uid === uid);
+      if (!exp) return;
+
+      document.getElementById('editUid').value = exp.uid;
+      document.getElementById('formTituloHeader').textContent = `Editando ${exp.codigo}`;
+      document.getElementById('btnSubmitLabel').textContent = 'Actualizar Ficha del Expediente';
+      document.getElementById('formAnio').value = exp.anio || 2026;
+      document.getElementById('formArea').value = exp.area || 'PEN';
+      document.getElementById('formCodigo').value = exp.codigo;
+      document.getElementById('formCliente').value = exp.cliente || '';
+      document.getElementById('formCedula').value = exp.cedula || '';
+      document.getElementById('formTelefono').value = exp.telefono || '';
+      document.getElementById('formAsunto').value = exp.asunto || '';
+      document.getElementById('formContraparte').value = exp.contraparte || '';
+      document.getElementById('formOrgano').value = exp.organo || '';
+      document.getElementById('formReferencia').value = exp.referencia || '';
+      document.getElementById('formEstado').value = exp.estado || 'En Curso / Litigio';
+      document.getElementById('formFechaLapso').value = exp.fechaLapso || '';
+      document.getElementById('formHoraLapso').value = exp.horaLapso || '';
+      document.getElementById('formPactado').value = exp.pactadoUSD || 0;
+      document.getElementById('formAbonado').value = exp.abonadoUSD || 0;
+      document.getElementById('formObservaciones').value = exp.observaciones || '';
+      actualizarSaldoFormPreview();
+      cambiarPestana('Formulario');
+    }
+
+    function enviarFichaWhatsApp(uid) {
+      const exp = state.expedientes.find(e => e.uid === uid);
+      if (!exp) return;
+
+      const pact = Number(exp.pactadoUSD) || 0;
+      const abon = Number(exp.abonadoUSD) || 0;
+      const saldo = Math.max(0, pact - abon);
+      const lapso = calcularEstadoLapso(exp.fechaLapso, exp.horaLapso);
+
+      const mensaje = [
+        `⚖️ *TREZE — ESCRITORIO JURÍDICO ZERPA PONTE*`,
+        `Abg. Dr. Norman José Zerpa Ponte | INPRE 305.057`,
+        `----------------------------------------`,
+        `*REPORTE DE EXPEDIENTE:* ${exp.codigo}`,
+        `*Cliente:* ${exp.cliente} ${exp.cedula ? `(${exp.cedula})` : ''}`,
+        `*Área:* ${AREAS_MAP[exp.area] || exp.area}`,
+        `*Asunto:* ${exp.asunto}`,
+        exp.organo ? `*Órgano:* ${exp.organo}` : '',
+        exp.referencia ? `*Referencia:* ${exp.referencia}` : '',
+        `*Estado Actual:* ${exp.estado}`,
+        exp.fechaLapso ? `*Próxima Actuación:* ${lapso.texto}` : '',
+        `----------------------------------------`,
+        `*Honorarios Pactados:* ${fmtUSD(pact)}`,
+        `*Monto Abonado:* ${fmtUSD(abon)}`,
+        `*Saldo Pendiente:* ${fmtUSD(saldo)} (${fmtVES(saldo)} — Tasa BCV Bs. ${Number(state.tasaBCV).toFixed(2)})`,
+        exp.observaciones ? `\n*Nota Procesal:* ${exp.observaciones}` : ''
+      ].filter(Boolean).join('\n');
+
+      const telLimpio = String(exp.telefono || '').replace(/\D/g, '');
+      const url = telLimpio
+        ? `https://api.whatsapp.com/send?phone=${telLimpio}&text=${encodeURIComponent(mensaje)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
+
+      window.location.href = url;
+    }
+
+    function abrirModalConfirmacion(titulo, cuerpo, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('modalTitle').textContent = titulo;
+      document.getElementById('modalBody').textContent = cuerpo;
+      modal.classList.remove('hidden');
+
+      const btnOk = document.getElementById('btnModalOk');
+      const btnCancel = document.getElementById('btnModalCancel');
+
+      const limpiar = () => modal.classList.add('hidden');
+      btnCancel.onclick = limpiar;
+      btnOk.onclick = () => {
+        limpiar();
+        onConfirm();
+      };
+    }
+
+    function confirmarEliminarExpediente(uid) {
+      const exp = state.expedientes.find(e => e.uid === uid);
+      if (!exp) return;
+      abrirModalConfirmacion(
+        'Eliminar Expediente',
+        `¿Confirma eliminar permanentemente el expediente ${exp.codigo} (${exp.cliente})?`,
+        () => {
+          state.expedientes = state.expedientes.filter(e => e.uid !== uid);
+          guardarStorage();
+          actualizarKPIs();
+          renderListaExpedientes();
+          renderAgendaLapsos();
+          mostrarToast('Expediente eliminado');
+        }
+      );
+    }
+
+    function exportarCSVExcel() {
+      const headers = [
+        'Codigo_EJZP', 'Anio', 'Area', 'Cliente', 'Cedula_RIF', 'Telefono',
+        'Asunto', 'Contraparte', 'Organo_Despacho', 'Referencia_Externa',
+        'Estado', 'Fecha_Proxima_Actuacion', 'Hora_Detalle',
+        'Honorarios_Pactados_USD', 'Monto_Abonado_USD', 'Saldo_Pendiente_USD',
+        'Saldo_Pendiente_VES_BCV', 'Bitacora_Observaciones'
+      ];
+
+      const filas = state.expedientes.map(e => {
+        const pact = Number(e.pactadoUSD) || 0;
+        const abon = Number(e.abonadoUSD) || 0;
+        const saldo = Math.max(0, pact - abon);
+        const saldoVes = (saldo * (Number(state.tasaBCV) || 1)).toFixed(2);
+        return [
+          e.codigo, e.anio, e.area, e.cliente, e.cedula, e.telefono,
+          e.asunto, e.contraparte, e.organo, e.referencia,
+          e.estado, e.fechaLapso, e.horaLapso,
+          pact.toFixed(2), abon.toFixed(2), saldo.toFixed(2), saldoVes, e.observaciones
+        ].map(campo => `"${String(campo || '').replace(/"/g, '""')}"`).join(';');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...filas].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TREZE_Expedientes_EJZP_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      mostrarToast('Archivo CSV para Excel generado');
+    }
+
+    function exportarJSON() {
+      const dataStr = JSON.stringify({
+        sistema: 'TREZE_Expedientes_Pro',
+        despacho: 'Escritorio Jurídico Zerpa Ponte',
+        fechaExportacion: new Date().toISOString(),
+        tasaBCV: state.tasaBCV,
+        expedientes: state.expedientes
+      }, null, 2);
+
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TREZE_Respaldo_EJZP_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      mostrarToast('Respaldo JSON descargado');
+    }
+
+    function cambiarPestana(nombre) {
+      ['Expedientes', 'Formulario', 'Lapsos', 'Respaldo'].forEach(tab => {
+        document.getElementById('tab' + tab).classList.toggle('hidden', tab !== nombre);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === nombre);
+      });
+      if (nombre === 'Expedientes') {
+        actualizarKPIs();
+        renderListaExpedientes();
+      }
+      if (nombre === 'Lapsos') {
+        renderAgendaLapsos();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function init() {
+      cargarStorage();
+      document.getElementById('inputTasaBCV').value = state.tasaBCV;
+      actualizarKPIs();
+      renderListaExpedientes();
+
+      // Navegación inferior
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.tab === 'Formulario') {
+            abrirFormularioNuevo();
+          } else {
+            cambiarPestana(btn.dataset.tab);
+          }
+        });
+      });
+
+      document.getElementById('btnHeaderNuevo').addEventListener('click', abrirFormularioNuevo);
+
+      // Tasa BCV
+      document.getElementById('inputTasaBCV').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.tasaBCV = val > 0 ? val : 1;
+        guardarStorage();
+        actualizarKPIs();
+        renderListaExpedientes();
+        actualizarSaldoFormPreview();
+      });
+
+      // Buscador interactivo con desplegable
+      const inputBuscador = document.getElementById('inputBuscador');
+      const btnClear = document.getElementById('btnClearSearch');
+      const btnToggleDD = document.getElementById('btnToggleDropdown');
+
+      inputBuscador.addEventListener('focus', () => renderDropdownBusqueda());
+      inputBuscador.addEventListener('click', () => renderDropdownBusqueda());
+
+      btnToggleDD.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dd = document.getElementById('searchDropdown');
+        if (dd.classList.contains('hidden')) renderDropdownBusqueda();
+        else cerrarDropdown();
+      });
+
+      inputBuscador.addEventListener('input', (e) => {
+        state.busqueda = e.target.value;
+        btnClear.classList.toggle('hidden', !state.busqueda);
+        renderDropdownBusqueda();
+        renderListaExpedientes();
+      });
+
+      btnClear.addEventListener('click', () => {
+        state.busqueda = '';
+        inputBuscador.value = '';
+        btnClear.classList.add('hidden');
+        cerrarDropdown();
+        renderListaExpedientes();
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('searchWrapper');
+        if (wrap && !wrap.contains(e.target)) cerrarDropdown();
+      });
+
+      // Filtros de Área y Estado
+      document.getElementById('filtroArea').addEventListener('change', (e) => {
+        state.filtroArea = e.target.value;
+        renderListaExpedientes();
+      });
+
+      document.getElementById('filtroEstado').addEventListener('change', (e) => {
+        state.filtroEstado = e.target.value;
+        renderListaExpedientes();
+      });
+
+      // Generador automático de código en formulario
+      const regenerar = () => {
+        const anio = document.getElementById('formAnio').value;
+        const area = document.getElementById('formArea').value;
+        document.getElementById('formCodigo').value = generarSiguienteCodigo(anio, area);
+      };
+      document.getElementById('formAnio').addEventListener('change', () => {
+        if (!document.getElementById('editUid').value) regenerar();
+      });
+      document.getElementById('formArea').addEventListener('change', () => {
+        if (!document.getElementById('editUid').value) regenerar();
+      });
+      document.getElementById('btnRegenerarCodigo').addEventListener('click', regenerar);
+
+      // Cálculo saldo en vivo en formulario
+      document.getElementById('formPactado').addEventListener('input', actualizarSaldoFormPreview);
+      document.getElementById('formAbonado').addEventListener('input', actualizarSaldoFormPreview);
+
+      // Guardar formulario
+      document.getElementById('formExpediente').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uidExistente = document.getElementById('editUid').value;
+        const nuevoObj = {
+          uid: uidExistente || ('exp_' + Date.now()),
+          codigo: document.getElementById('formCodigo').value.trim().toUpperCase(),
+          anio: parseInt(document.getElementById('formAnio').value, 10) || 2026,
+          area: document.getElementById('formArea').value,
+          cliente: document.getElementById('formCliente').value.trim(),
+          cedula: document.getElementById('formCedula').value.trim(),
+          telefono: document.getElementById('formTelefono').value.trim(),
+          asunto: document.getElementById('formAsunto').value.trim(),
+          contraparte: document.getElementById('formContraparte').value.trim(),
+          organo: document.getElementById('formOrgano').value.trim(),
+          referencia: document.getElementById('formReferencia').value.trim(),
+          estado: document.getElementById('formEstado').value,
+          fechaLapso: document.getElementById('formFechaLapso').value,
+          horaLapso: document.getElementById('formHoraLapso').value.trim(),
+          pactadoUSD: parseFloat(document.getElementById('formPactado').value) || 0,
+          abonadoUSD: parseFloat(document.getElementById('formAbonado').value) || 0,
+          observaciones: document.getElementById('formObservaciones').value.trim()
+        };
+
+        if (uidExistente) {
+          const idx = state.expedientes.findIndex(x => x.uid === uidExistente);
+          if (idx !== -1) state.expedientes[idx] = nuevoObj;
+          mostrarToast('Expediente actualizado');
+        } else {
+          state.expedientes.unshift(nuevoObj);
+          mostrarToast(`Expediente ${nuevoObj.codigo} registrado`);
+        }
+
+        guardarStorage();
+        cambiarPestana('Expedientes');
+      });
+
+      document.getElementById('btnCancelarForm').addEventListener('click', () => cambiarPestana('Expedientes'));
+
+      // Exportación e Importación
+      document.getElementById('btnExportCSV').addEventListener('click', exportarCSVExcel);
+      document.getElementById('btnExportJSON').addEventListener('click', exportarJSON);
+
+      document.getElementById('btnReporteWA').addEventListener('click', () => {
+        let totalPact = 0, totalSal = 0;
+        const lineas = state.expedientes.map((e, i) => {
+          const p = Number(e.pactadoUSD) || 0;
+          const a = Number(e.abonadoUSD) || 0;
+          const s = Math.max(0, p - a);
+          totalPact += p;
+          totalSal += s;
+          return `${i + 1}. *${e.codigo}* — ${e.cliente}\n   Estado: ${e.estado} | Saldo: ${fmtUSD(s)}`;
+        });
+
+        const msg = [
+          `⚖️ *REPORTE EJECUTIVO DE EXPEDIENTES — TREZE / EJZP*`,
+          `Total Causas: ${state.expedientes.length} | Tasa BCV: Bs. ${Number(state.tasaBCV).toFixed(2)}`,
+          `----------------------------------------`,
+          ...lineas,
+          `----------------------------------------`,
+          `*Total Honorarios Pactados:* ${fmtUSD(totalPact)}`,
+          `*Total Saldo Por Cobrar:* ${fmtUSD(totalSal)} (${fmtVES(totalSal)})`
+        ].join('\n');
+
+        window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      });
+
+      document.getElementById('inputImportJSON').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const arr = Array.isArray(parsed) ? parsed : parsed.expedientes;
+            if (!Array.isArray(arr)) throw new Error('Formato inválido');
+            state.expedientes = arr;
+            if (parsed.tasaBCV) state.tasaBCV = parsed.tasaBCV;
+            guardarStorage();
+            actualizarKPIs();
+            renderListaExpedientes();
+            mostrarToast(`${arr.length} expedientes importados`);
+          } catch (err) {
+            mostrarToast('Error al leer archivo JSON');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnRestaurarBaseInicial').addEventListener('click', () => {
+        abrirModalConfirmacion(
+          'Restaurar Base Inicial',
+          '¿Desea restablecer los 3 expedientes base del despacho (EJZP-2026-PEN-001, INM-002 e INM-001)?',
+          () => {
+            state.expedientes = JSON.parse(JSON.stringify(EXPEDIENTES_INICIALES));
+            guardarStorage();
+            actualizarKPIs();
+            renderListaExpedientes();
+            mostrarToast('Base inicial restaurada');
+          }
+        );
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
